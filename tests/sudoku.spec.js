@@ -192,6 +192,24 @@ test('Check highlights an incorrect entry that does not conflict with its row, c
   await expect(cells.nth(target)).toHaveAttribute('aria-invalid', 'true');
 });
 
+test('Hint locks the revealed cell against edits', async ({ page }) => {
+  await openGame(page);
+  const boardBeforeHint = await readBoard(page);
+
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+
+  const boardAfterHint = await readBoard(page);
+  const hintedIndex = boardAfterHint.flat().findIndex((value, index) =>
+    value !== boardBeforeHint.flat()[index]
+  );
+  expect(hintedIndex).toBeGreaterThanOrEqual(0);
+
+  const hintedCell = page.locator('.sudoku-cell').nth(hintedIndex);
+  await expect(hintedCell).toHaveClass(/prefilled/);
+  await expect(hintedCell).toBeDisabled();
+  await expect(hintedCell).toHaveValue(String(boardAfterHint.flat()[hintedIndex]));
+});
+
 test('saves solve time and hint count and keeps them after reload', async ({ page }) => {
   await openGame(page);
   await page.getByRole('button', { name: 'Hint', exact: true }).click();

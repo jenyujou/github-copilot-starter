@@ -263,6 +263,11 @@ export default function SudokuGame() {
       if (col !== -1) {
         const nextHintCount = hintCount + 1;
         setHintCount(nextHintCount);
+        setInitialBoard((currentBoard) => currentBoard.map((line, rowIndex) =>
+          rowIndex === row
+            ? line.map((value, colIndex) => colIndex === col ? solution[row][col] : value)
+            : line
+        ));
         handleCellChange(row, col, solution[row][col], nextHintCount);
         return;
       }
