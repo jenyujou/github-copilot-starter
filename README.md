@@ -77,3 +77,4 @@ Suggestion review example:
 - Correctly completing the puzzle displays a congratulatory message.
 - Track solve times and save the ten fastest scores per difficulty, including hint counts, in browser local storage.
 - Enter a name when a completed time qualifies for the Top 10.
+- Take screenshots for each picture shows per request including initial and final tests results.
